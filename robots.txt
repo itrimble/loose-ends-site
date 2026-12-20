@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loose-ends.remnantsecurity.com/sitemap.xml

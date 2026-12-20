@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Loose Ends User Guide</title>
+<meta name="description" content="How to set up Loose Ends, pick something to finish, start a coding session on it and change how the panel looks." />
+<link rel="canonical" href="https://loose-ends.remnantsecurity.com/guide/" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Remnant Security" />
+<meta property="og:url" content="https://loose-ends.remnantsecurity.com/guide/" />
+<meta property="og:title" content="Loose Ends User Guide" />
+<meta property="og:description" content="How to set up Loose Ends, pick something to finish, start a coding session on it and change how the panel looks." />
+<meta property="og:image" content="https://loose-ends.remnantsecurity.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+:root{--bg:#09090b;--panel:#111114;--fg:#d4d4d8;--strong:#fafafa;--muted:#a1a1aa;--line:#27272a;--accent:#fbbf24;--code:#18181b}
+@media (prefers-color-scheme:light){:root{--bg:#fafafa;--panel:#fff;--fg:#27272a;--strong:#09090b;--muted:#52525b;--line:#d4d4d8;--accent:#92400e;--code:#f4f4f5}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,.tw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--strong);color:var(--bg);padding:8px 12px;border-radius:4px;z-index:9}
+.skip:focus{left:8px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);z-index:5}
+header.top div{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace}
+header.top a{color:var(--fg);text-decoration:none}
+header.top a:hover{color:var(--strong)}
+header.top .brand{display:flex;align-items:center;gap:8px;color:var(--strong)}
+header.top nav{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end}
+.wrap>*{min-width:0}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 16px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:16px}}
+aside nav{position:sticky;top:64px;font-size:14px}
+@media (max-width:860px){aside nav{position:static}}
+aside h2{font:600 12px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+aside ol{list-style:none;margin:0;padding:0}
+aside li a{display:block;padding:4px 0;color:var(--fg);text-decoration:none}
+aside li a:hover{color:var(--accent)}
+@media (max-width:860px){aside details>summary{cursor:pointer;font-weight:600}aside ol{margin-top:8px}}
+@media (min-width:861px){aside details>summary{display:none}}
+@media (max-width:860px){aside details h2{display:none}}
+main h1{font:700 34px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--strong);margin:0 0 8px}
+main .lead{color:var(--muted);margin:0 0 24px}
+main h2{font:700 24px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--strong);margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--line);scroll-margin-top:64px}
+main h3{font:700 18px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--strong);margin:32px 0 8px;scroll-margin-top:64px}
+pre,code{overflow-wrap:anywhere}
+pre{overflow-x:auto}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel);color:var(--strong);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+li{margin:4px 0}
+figure{margin:20px 0 28px}
+figure img,figure video{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#141b2b}
+figure.panel{max-width:400px}
+figure.panel img,figure.panel video{width:100%}
+figcaption{margin-top:8px;color:var(--muted);font-size:14px;font-style:italic}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.clip{position:relative}
+.clip button{position:absolute;right:8px;bottom:8px;min-width:44px;min-height:44px;padding:0 14px;border:1px solid #71717a;border-radius:8px;background:#09090b;color:#fafafa;font:600 14px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
+.clip button:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+strong{color:var(--strong)}
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--muted);font:12px ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="top"><div>
+  <a class="brand" href="../"><img src="../icon-64.png" width="22" height="22" alt="" style="border-radius:5px" /> Loose Ends</a>
+  <nav aria-label="Primary"><a href="../">Home</a><a href="https://remnantsecurity.com/">Remnant Security</a></nav>
+</div></header>
+<div class="wrap">
+<aside><nav aria-label="Guide contents"><details open><summary>Contents</summary><h2>Contents</h2><ol>
+<li><a href="#start">Set it up</a></li>
+<li><a href="#today">Pick something</a></li>
+<li><a href="#birds-eye">See everything</a></li>
+<li><a href="#project">Inside a project</a></li>
+<li><a href="#session">Start a coding session</a></li>
+<li><a href="#updates">It updates itself</a></li>
+<li><a href="#wording">Plainer wording</a></li>
+<li><a href="#looks">Corners and colour</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#notes">What it reads</a></li>
+<li><a href="#trouble">If something looks wrong</a></li>
+</ol></details></nav></aside>
+<main id="guide">
+<h1>Loose Ends User Guide</h1>
+<p class="lead">Version 0.10, in development · macOS 26 on Apple silicon</p>
+<p>Loose Ends reads the notes in your projects and shows you what you left unfinished. The projects in these pictures are invented. The app is real.</p>
+
+<h2 id="start">Set it up</h2>
+<p>There's no download yet. Version 0.10 is still in development.</p>
+<ol><li>Open Loose Ends. It asks where you keep your projects.</li><li>Press <strong>Use this folder</strong> if it found the right one, or choose another. It expects one folder per project.</li><li>Wait while it reads them. With 129 projects on my Mac that took about 11 seconds.</li></ol>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="setup-poster.webp" aria-label="Use this folder is pressed, and the Today page appears with three cards"><source src="setup.webm" type="video/webm" /><source src="setup.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: Use this folder is pressed, and the Today page appears with three cards">Play</button></div><figcaption>One press, and it has read the folder. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+
+<h2 id="today">Pick something</h2>
+<p><strong>Today</strong> shows three things at most. Each card says what's unfinished and how long you've left it.</p>
+<figure class="panel"><img src="today.webp" width="960" height="1620" loading="lazy" decoding="async" alt="The Today page with three cards: Tidepool is waiting on you to pick a price, Birdcall is going quiet, and Paper Lantern is sidelined. Each has buttons for Start session, Open project and Not today." /><figcaption>Three cards, each there for a different reason. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+<ul><li><strong>Start session</strong> opens your coding tool on it.</li><li><strong>Open project</strong> shows everything that project left hanging.</li><li><strong>Not today</strong> hides the project until tomorrow.</li></ul>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="today-poster.webp" aria-label="Not today is pressed on the first card, and another project takes its place"><source src="today.webm" type="video/webm" /><source src="today.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: Not today is pressed on the first card, and another project takes its place">Play</button></div><figcaption>Not today puts Tidepool away until tomorrow, and the next project steps up. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+
+<h2 id="birds-eye">See everything</h2>
+<p><strong>Bird's eye</strong> shows every project as an icon, grouped by how long you've left it. Each group has its own shape as well as its own colour. The number counts the loose ends. Click an icon to open the project.</p>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="birds-eye-poster.webp" aria-label="The Bird's eye tab is pressed, then the Tidepool icon, and the Tidepool page opens"><source src="birds-eye.webm" type="video/webm" /><source src="birds-eye.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: The Bird's eye tab is pressed, then the Tidepool icon, and the Tidepool page opens">Play</button></div><figcaption>From every project to one of them. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+
+<h2 id="project">Inside a project</h2>
+<p>This is everything the project left hanging, in your own words.</p>
+<h3>Add a reminder of your own</h3>
+<p>Type in <strong>Remind me to…</strong> and press <strong>Add</strong>. It's saved in the app, not in your project.</p>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="reminder-poster.webp" aria-label="Order the harbour photos is typed into the reminder box and added to the list"><source src="reminder.webm" type="video/webm" /><source src="reminder.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: Order the harbour photos is typed into the reminder box and added to the list">Play</button></div><figcaption>A reminder that was never in the notes. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+<h3>Take something off the list</h3>
+<p><strong>Hide</strong> removes a loose end from the list. Your notes don't change, and <strong>Bring back</strong> returns it.</p>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="hide-poster.webp" aria-label="Hide is pressed beside a loose end and it leaves the list"><source src="hide.webm" type="video/webm" /><source src="hide.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: Hide is pressed beside a loose end and it leaves the list">Play</button></div><figcaption>Hidden here, untouched in the notes. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+<p><strong>Snooze a week</strong> hides the whole project for seven days. <strong>Park</strong> hides it until you unpark it.</p>
+
+<h2 id="session">Start a coding session</h2>
+<ol><li>Tick one loose end, or a few that belong together.</li><li>Press <strong>Start session</strong> in the bar that appears. They become one goal.</li><li>Your terminal opens in the project's folder with the goal already set.</li></ol>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="tick-poster.webp" aria-label="Two loose ends are ticked and a bar appears saying Start session, 2 together"><source src="tick.webm" type="video/webm" /><source src="tick.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: Two loose ends are ticked and a bar appears saying Start session, 2 together">Play</button></div><figcaption>Two ticks, one session. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+<figure><div class="clip"><video muted loop playsinline preload="none" width="1280" height="720" poster="../media/session-poster.webp" aria-label="A real Claude Code session in the Tidepool folder finds the tide chart bug, fixes it and adds a test, beside the Loose Ends panel"><source src="../media/session.webm" type="video/webm" /><source src="../media/session.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: a coding session fixing the tide chart">Play</button></div><figcaption>A real Claude Code session on an invented project, recorded 19 December 2026. Part of it is sped up 4.5 times.</figcaption></figure>
+<p>It works with Claude Code, with Codex, or with a command of your own. Choose which in Settings. The session uses your account with that tool, and it can edit the project. Loose Ends itself never does.</p>
+
+<h2 id="updates">It updates itself</h2>
+<p>There's nothing to refresh. When your notes or Git change, the panel waits until that project has been quiet for three seconds, reads it again and updates. Finish something, take it out of your notes or tick its box there, and it leaves the list.</p>
+<figure class="panel"><div class="clip"><video muted loop playsinline preload="none" width="720" height="1216" poster="update-poster.webp" aria-label="With no pointer on screen, the first loose end disappears from the list and the count changes"><source src="update.webm" type="video/webm" /><source src="update.mp4" type="video/mp4" /></video><button type="button" aria-label="Play: With no pointer on screen, the first loose end disappears from the list and the count changes">Play</button></div><figcaption>While this was recording, a script removed the tide chart line from the notes file, as a coding session would. Nobody touched the panel. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+<p>Anything you'd ticked or half typed stays where it was.</p>
+
+<h2 id="wording">Plainer wording</h2>
+<p>Some notes are long. A small AI on your Mac can turn one into a single short instruction, with your own words kept underneath. You have two choices.</p>
+<ul><li><strong>Qwen 3.5 4B</strong> is the better one in my tests. It's a 2.7 GB download, and it wants a Mac with 16 GB of memory.</li><li><strong>Apple's built-in model</strong> is used if you don't download Qwen. Apple Intelligence has to be switched on.</li></ul>
+<h3>Download Qwen</h3>
+<ol><li>Click the thread in the menu bar, then <strong>Settings…</strong></li><li>Press <strong>Download Qwen</strong>. If you stop it, it carries on from the same place, as long as you haven't quit the app.</li><li>It checks the file when it arrives, then starts using it.</li></ol>
+<div class="pair"><figure class=""><img src="qwen-offer.webp" width="988" height="1184" loading="lazy" decoding="async" alt="The settings window. The Plain wording row explains Qwen and has a Download Qwen button." /><figcaption>Before. Real app, invented projects, captured 19 December 2026.</figcaption></figure><figure class=""><img src="qwen-downloading.webp" width="1008" height="1124" loading="lazy" decoding="async" alt="The same row with a progress bar, the percentage downloaded so far and a Stop button." /><figcaption>On the way. Real app, invented projects, captured 19 December 2026.</figcaption></figure></div>
+<p>The file comes from huggingface.co. Your notes aren't sent there or anywhere else. To get the space back, press <strong>Remove Qwen</strong>.</p>
+<p>It gets things wrong sometimes, so it never hides anything. If a note reads as if it's already finished, it says so under the note and leaves the decision to you.</p>
+
+<h2 id="looks">Corners and colour</h2>
+<p>The panel can copy the rounded corners of the window beside it, or join onto that window so the two look like one. It can take on the window's colour too. The text changes with it, so it stays readable.</p>
+<figure><img src="../screens/joined.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A dark writing app with the Loose Ends panel joined to its right side, in the same dark purple." /><figcaption>Joined to an invented writing app, wearing its colour. Captured 19 December 2026.</figcaption></figure>
+<h3 id="permission">The one permission</h3>
+<p>Copying a window's exact corners and colour needs macOS's Screen Recording permission. It looks at the window beside it, keeps the measurements and throws the picture away. If you'd rather not, leave it off. You get the usual macOS corner, and light or dark mode.</p>
+
+<h2 id="settings">Settings</h2>
+<p>Click the thread in the menu bar, then <strong>Settings…</strong></p>
+<figure class=""><img src="settings.webp" width="996" height="1128" loading="lazy" decoding="async" alt="The settings window with rows for the projects folder, display, corners, colours, window, coding tool, your name in notes, plain wording and reminders." /><figcaption>Every setting, in one window. Real app, invented projects, captured 19 December 2026.</figcaption></figure>
+<div class="tw" tabindex="0" role="region" aria-label="Table, scrolls sideways on narrow screens"><table>
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Projects folder</td><td>The folder it reads.</td></tr>
+<tr><td>Show on</td><td>Which display the panel lives on.</td></tr>
+<tr><td>Corners</td><td>Match the window next door, join onto it, or stay square.</td></tr>
+<tr><td>Colours</td><td>Follow light or dark mode, or match the window next door.</td></tr>
+<tr><td>Window</td><td>Keep the panel in front of other windows, and open it at login.</td></tr>
+<tr><td>Start sessions with</td><td>Claude Code, Codex or another command.</td></tr>
+<tr><td>Your name in notes</td><td>If your notes say "Sam to pick a price", enter Sam and it shows as waiting on you.</td></tr>
+<tr><td>Plain wording</td><td>Download Qwen, stop the download, or remove it again.</td></tr>
+<tr><td>Reminders</td><td>Point out apps that have no website.</td></tr>
+</tbody></table></div>
+
+<h2 id="notes">What it reads</h2>
+<p>It looks for files with names like <code>HANDOVER.md</code>, <code>STATUS.md</code> and <code>TODO.md</code>, and for headings such as "Next steps" and "Still to do". Plain lists and tick boxes both work. It also asks Git what you haven't committed or pushed.</p>
+<p>It never edits any of them.</p>
+
+<h2 id="trouble">If something looks wrong</h2>
+<p><strong>The panel isn't there.</strong> Click the thread in the menu bar and choose <strong>Show Loose Ends</strong>. If the display you chose is unplugged, the menu says it's waiting for it.</p>
+<p><strong>It missed something you just wrote.</strong> Give it a few seconds after you save. If your projects are on a network drive, macOS may not say when they change, so it also looks every half hour. Choose <strong>Check Projects Now</strong> to look sooner.</p>
+<p><strong>Long notes aren't shortened.</strong> That needs Qwen, or Apple Intelligence switched on. Without either, you see your notes as you wrote them. You also see your own words when the short version strayed from them.</p>
+<p><strong>The Qwen download stopped.</strong> Press <strong>Try Again</strong> in Settings. It tells you if there isn't enough free space.</p>
+</main>
+</div>
+<script>
+// Clips play while they're on screen. With Reduce Motion on, they wait to be asked. One button stops or starts each.
+(function(){
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var see=new IntersectionObserver(function(all){all.forEach(function(e){var v=e.target;
+    if(!e.isIntersecting)v.pause();else if(!v.dataset.stopped&&(!still||v.dataset.asked))v.play().catch(function(){})})},{threshold:.4});
+  document.querySelectorAll('.clip').forEach(function(c){var v=c.querySelector('video'),b=c.querySelector('button'),what=v.getAttribute('aria-label');
+    function say(){b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-label',b.textContent+': '+what)}
+    v.addEventListener('play',say);v.addEventListener('pause',say);
+    b.addEventListener('click',function(){if(v.paused){v.dataset.asked='1';delete v.dataset.stopped;v.play()}else{v.dataset.stopped='1';v.pause()}});
+    see.observe(v)});
+})();
+</script>
+<script>if(matchMedia('(max-width:860px)').matches){var d=document.querySelector('aside details');if(d)d.open=false}</script>
+<footer><p>© 2026 Remnant Security · <a href="../">Loose Ends</a> · <a href="https://apps.remnantsecurity.com/">More apps</a></p></footer>
+</body>
+</html>

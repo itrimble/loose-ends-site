@@ -1,0 +1,30 @@
+name: Loose Ends site
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Assemble and check the static release
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SITE_DIR="$RUNNER_TEMP/production"
+          mkdir -p "$SITE_DIR"
+          git archive HEAD -- . ':!tests' ':!.github' ':!README.md' | tar -x -C "$SITE_DIR"
+          python3 -IB -m unittest discover tests -v
+      - name: Check the repository as served
+        run: python3 -IB -m unittest discover tests -v
